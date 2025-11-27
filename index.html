@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MailEase — Modern Email Client</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <!-- NAV -->
+  <div class="navbar" id="navbar">
+    <div class="nav-left">
+      <button class="hamburger" id="hambBtn" aria-label="Toggle menu"><i class="fa-solid fa-bars"></i></button>
+
+      <div class="brand" aria-hidden="true">
+        <i class="fa-solid fa-envelope-open-text" aria-hidden="true"
+          style="background:rgba(255,255,255,0.08);padding:6px;border-radius:8px"></i>
+        MailEase
+      </div>
+
+      <div style="width:18px"></div>
+
+      <div class="search" role="search" aria-label="Search mail">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input id="search" placeholder="Search mail..." aria-label="Search mail" />
+      </div>
+    </div>
+
+    <div style="display:flex;align-items:center;gap:8px">
+      <button id="focusModeBtn" class="focus-toggle" title="Focus mode (Zen)"><i class="fa-solid fa-bullseye"></i></button>
+
+      <button id="themeToggle" class="theme-toggle" title="Toggle theme">
+        <i class="fa-solid fa-moon"></i>
+      </button>
+
+      <div class="profile" role="img" aria-label="Profile">
+        <button title="Notifications" class="icon-btn" aria-label="Notifications"><i class="fa-regular fa-bell"></i></button>
+        <img src="./profile 1.jpg" alt="profile picture" />
+      </div>
+    </div>
+  </div>
+
+  <!-- APP -->
+  <div class="app" id="app">
+    <aside class="sidebar" id="sidebar">
+      <button class="compose-btn" id="composeBtn"><i class="fa-solid fa-pen"></i> Compose</button>
+
+      <nav class="nav-list" aria-label="Main navigation">
+        <div class="nav-item active" data-section="inbox"><i class="fa-solid fa-inbox"></i> Inbox</div>
+        <div class="nav-item" data-section="starred"><i class="fa-solid fa-star"></i> Starred</div>
+        <div class="nav-item" data-section="sent"><i class="fa-solid fa-paper-plane"></i> Sent</div>
+        <div class="nav-item" data-section="trash"><i class="fa-solid fa-trash"></i> Trash</div>
+        <div class="nav-item" data-section="settings"><i class="fa-solid fa-gear"></i> Settings</div>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <section class="mail-area">
+        <div class="mail-list" id="mailList" aria-live="polite"></div>
+
+        <article class="viewer" id="viewer" aria-live="polite">
+          <h2>Welcome to MailEase</h2>
+          <div class="meta">Select an email to read it.</div>
+          <p style="opacity:.9">This demo shows a polished compose modal, responsive sidebar, and active mail highlighting.</p>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <!-- Compose Modal -->
+  <div class="modal-backdrop" id="backdrop" role="dialog" aria-hidden="true">
+    <div class="modal" role="document" aria-modal="true">
+      <div class="modal-head">
+        <div>New Message</div>
+        <div style="display:flex;gap:8px">
+          <button id="closeModal" title="Close" class="icon-btn"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+      </div>
+
+      <div class="modal-body">
+        <input id="to" type="email" placeholder="To" aria-label="To (email)" />
+        <input id="subject" type="text" placeholder="Subject" aria-label="Subject" />
+        <textarea id="message" placeholder="Write your message..." aria-label="Message"></textarea>
+        <div id="compose-errors"></div>
+      </div>
+
+      <div class="modal-foot">
+        <button class="btn cancel" id="cancelCompose">Cancel</button>
+        <div style="display:flex;gap:8px">
+          <button class="btn" id="saveDraft">Save Draft</button>
+          <button class="btn send" id="sendMail">Send</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite">Mail sent ✔</div>
+
+  <script src="script.js"></script>
+</body>
+</html>
